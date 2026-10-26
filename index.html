@@ -2,468 +2,581 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Michelle Lian — Recommended Practice Products</title>
-
-<!-- Fonts: elegant serif for headlines, clean sans-serif for body text -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: Michelle's printed practice list — an ivory card and a tall scalloped sheet set on rosy beige and lilac fields; brown ink, one deep red for the action. */
+:root {
+  --bg: #ede2dc;        /* rosy beige ground */
+  --surface: #e6d8cc;   /* beige one step deeper */
+  --lilac: #cdbcdc;     /* lilac field */
+  --lilac-deep: #b9a3cc;
+  --paper: #fcf9f8;     /* ivory sheet */
+  --ink: #45302a;       /* cocoa brown */
+  --muted: #6e5850;
+  --red: #8d1c2b;       /* the one accent: the action */
+  --on-red: #fcf9f8;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --text: "Jost", "Futura", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --s-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --s-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --s-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --s-head: clamp(2.5rem, 1.4rem + 3.8vw, 4.75rem);
+  --s-giant: clamp(3.5rem, 1.6rem + 7vw, 8.5rem);
+  --m: max(16px, env(safe-area-inset-left, 0px));
+  --mr: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--text); font-size: var(--s-body); line-height: 1.6; letter-spacing: .01em; }
+.wrap { padding-left: var(--m); padding-right: var(--mr); }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 500; font-optical-sizing: auto; letter-spacing: -0.02em; line-height: 0.98; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
-<!-- All page styling lives in style.css -->
-<link rel="stylesheet" href="style.css">
+/* ---------- bar ---------- */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+.bar .mark { font-family: var(--display); font-style: italic; font-size: var(--s-lead); text-decoration: none; }
+.bar nav { display: flex; gap: clamp(16px, 2.6vw, 36px); font-size: var(--s-small); font-weight: 500; }
+.bar nav a { text-decoration: none; padding-block: 6px; transition: color .2s ease; }
+.bar nav a:hover { color: var(--red); }
+
+/* ---------- hero ---------- */
+.hero { padding-bottom: clamp(110px, 12vw, 190px); }
+.avatar { width: clamp(120px, 12vw, 168px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--lilac); padding: 5px; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.card { background: var(--paper); display: flex; flex-direction: column; min-width: 0; }
+.stripe { display: flex; height: 48px; overflow: hidden; }
+.stripe span { flex: 0 0 24px; background: var(--lilac); }
+.stripe span:nth-child(even) { background: transparent; }
+.card-body { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; padding: clamp(36px, 4vw, 64px) clamp(24px, 4vw, 64px) 32px; gap: 22px; }
+.wordmark { font-family: var(--display); font-style: italic; font-size: var(--s-lead); line-height: 1.1; }
+.wordmark small { display: block; font-family: var(--text); font-style: normal; font-size: var(--s-small); margin-top: 8px; color: var(--muted); }
+.card h1 { font-size: var(--s-head); max-width: 16ch; }
+.card .lede { max-width: 36ch; }
+.card .disc { font-size: var(--s-small); color: var(--muted); margin-top: -12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 32px; font: 500 var(--s-body)/1 var(--text); letter-spacing: .02em; text-decoration: none; border: 0; border-radius: 999px; cursor: pointer; transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px); }
+.btn-red { background: var(--red); color: var(--on-red); }
+.btn-red:hover { background: #761522; }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-soft { background: var(--paper); color: var(--ink); }
+.btn-soft:hover { background: #fff; }
+.card-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; font-size: var(--s-small); margin-top: auto; padding-top: 24px; }
+.card-links a { text-decoration: underline; text-decoration-color: var(--lilac-deep); text-underline-offset: 5px; }
+.room { position: sticky; top: env(safe-area-inset-top, 0px); align-self: start; height: min(92svh, 880px); background: var(--lilac); overflow: hidden; margin: 0; }
+.frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+.frame.on { opacity: 1; }
+.plate-img { position: absolute; background: #fff; padding: 4%; }
+.plate-img img { width: 100%; height: 100%; object-fit: contain; }
+.frame .a { left: 9%; top: 8%; width: 54%; aspect-ratio: 1; }
+.frame .b { right: 8%; top: 36%; width: 38%; aspect-ratio: 1; }
+.frame .c { left: 16%; bottom: 9%; width: 34%; aspect-ratio: 1; }
+.frame .drift { animation: drift 16s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.05); } }
+.room img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 40%; animation: drift 20s ease-in-out infinite alternate; transform-origin: 50% 40%; }
+
+/* ---------- chooser ---------- */
+.chooser { display: grid; grid-template-columns: 1fr 1fr; min-height: 88svh; background: var(--surface); }
+.plate { padding: clamp(16px, 3vw, 40px); display: grid; place-items: center; }
+.kit-grid { width: 100%; max-width: 680px; aspect-ratio: 2 / 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kit-grid figure { margin: 0; background: #fff; display: grid; place-items: center; padding: 8%; min-height: 0; overflow: hidden; }
+.kit-grid img { width: 100%; height: 100%; object-fit: contain; transition: transform .4s ease; }
+.kit-grid figure:hover img { transform: scale(1.05); }
+.kit-grid .feat { padding: 10%; }
+.kit-grid .side { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; min-height: 0; }
+.kit-grid .more { display: grid; place-items: center; text-align: center; padding: 8px; background: var(--lilac); font-family: var(--display); font-style: italic; font-size: var(--s-lead); color: var(--ink); text-decoration: none; transition: background-color .2s ease; }
+.kit-grid .more:hover { background: var(--lilac-deep); }
+.chooser-text { padding: clamp(40px, 5vw, 80px) clamp(24px, 4vw, 64px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-width: 0; }
+.chooser h2 { font-size: var(--s-head); margin-bottom: 28px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.tabs button { background: none; border: 0; color: var(--muted); font: italic 500 var(--s-lead)/1.2 var(--display); padding: 6px 0; cursor: pointer; transition: color .2s ease; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--red); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 9px; }
+.kit-title { font-family: var(--display); font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 18px; }
+.kit-for { font-size: var(--s-lead); line-height: 1.35; max-width: 32ch; }
+.kit-desc { margin-top: 18px; max-width: 42ch; }
+.kit-items { margin-top: 12px; max-width: 42ch; font-size: var(--s-small); color: var(--muted); }
+.noimg { display: grid; place-items: center; width: 100%; height: 100%; background: var(--lilac); color: var(--ink); font-family: var(--display); font-style: italic; font-size: 1.25rem; }
+.item label small { display: block; font-size: var(--s-small); color: var(--muted); margin-top: 3px; line-height: 1.35; }
+.cells { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cells .btn { min-height: 64px; width: 100%; }
+
+/* ---------- the sheet ---------- */
+.sheet-band { background: var(--lilac); }
+.sheet-section { padding-block: clamp(120px, 14vw, 220px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.sheet-side { min-width: 0; }
+.sheet-side h2 { font-size: clamp(2.25rem, 1.5rem + 2.2vw, 3.25rem); margin-bottom: 20px; }
+.sheet-side p { max-width: 28ch; }
+.sheet { background: var(--paper); min-width: 0; }
+.scallop { height: 14px; background-repeat: repeat-x; background-size: 28px 14px; }
+.scallop.top { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 14 A14 14 0 0 1 28 14 Z' fill='%23fcf9f8'/%3E%3C/svg%3E"); margin-top: -14px; }
+.scallop.bot { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 0 A14 14 0 0 0 28 0 Z' fill='%23fcf9f8'/%3E%3C/svg%3E"); margin-bottom: -14px; }
+.sheet-inner { padding: clamp(28px, 6vw, 64px); }
+.sheet-head { text-align: center; margin-bottom: 56px; }
+.sheet-head h3 { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); font-style: italic; }
+.sheet-head p { font-size: var(--s-small); margin-top: 12px; color: var(--muted); }
+.group { margin-bottom: 96px; }
+.group h4 { font-size: clamp(1.4rem, 1.2rem + .7vw, 1.75rem); text-align: center; }
+.group .kit-count { display: block; text-align: center; font-family: var(--display); font-style: italic; color: var(--red); margin-top: 6px; }
+.group .for { text-align: center; font-size: var(--s-small); margin: 8px 0 24px; color: var(--muted); }
+.items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.tile { position: relative; background: var(--bg); display: flex; flex-direction: column; min-width: 0; transition: background-color .3s ease, transform .3s ease; scroll-margin: 120px; }
+.tile:hover { transform: translateY(-3px); }
+.tile.owned { background: var(--lilac); }
+.tile.flash { animation: flash 1.2s ease; }
+@keyframes flash { 0%, 100% { transform: none; } 30% { transform: translateY(-6px) scale(1.02); } }
+.tile .photo { display: block; aspect-ratio: 1; background: #fff; padding: 10%; overflow: hidden; }
+.tile .photo img { width: 100%; height: 100%; object-fit: contain; transition: transform .4s ease; }
+.tile:hover .photo img { transform: scale(1.05); }
+.tile .body { padding: 14px 14px 0; flex: 1; }
+.tile h5 { font: 500 var(--s-body)/1.25 var(--text); margin: 0; }
+.tile .why { font-size: var(--s-small); color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.tile .acts { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 10px; padding: 14px; }
+.tile input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.tile .have { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 12px; border-radius: 999px; background: var(--paper); font-size: var(--s-small); font-weight: 500; cursor: pointer; user-select: none; transition: background-color .2s ease, color .2s ease, transform .15s ease; }
+.tile .have:hover { transform: scale(1.04); }
+.tile .have:active { transform: scale(.97); }
+.tile .have::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; }
+.tile input:focus-visible + .have { outline: 2px solid var(--red); outline-offset: 2px; }
+.tile input:checked + .have { background: var(--red); color: var(--on-red); }
+.tile input:checked + .have::before { background: var(--on-red); }
+.tile .acts a { font-size: var(--s-small); text-decoration: underline; text-decoration-color: var(--lilac-deep); text-underline-offset: 4px; transition: color .15s ease; }
+.tile .acts a:hover { color: var(--red); }
+.badge { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; background: var(--red); display: grid; place-items: center; transform: scale(0); transition: transform .4s cubic-bezier(.3,1.7,.5,1); }
+.badge::after { content: ""; width: 13px; height: 7px; border-left: 2.5px solid var(--on-red); border-bottom: 2.5px solid var(--on-red); transform: translateY(-2px) rotate(-45deg); }
+.tile.owned .badge { transform: scale(1); }
+
+/* ---------- the tracker dock ---------- */
+body { padding-bottom: 120px; }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 0 var(--mr) calc(12px + env(safe-area-inset-bottom, 0px)) var(--m); pointer-events: none; transform: translateY(130%); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.dock.show { transform: none; }
+.dock-in { pointer-events: auto; max-width: 880px; margin: 0 auto; background: var(--paper); border-radius: 22px; padding: 14px 16px 14px 22px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; align-items: center; box-shadow: 0 12px 40px rgba(69, 48, 42, .2); }
+.dock-count { font-family: var(--display); font-size: 2.75rem; line-height: .85; color: var(--red); font-variant-numeric: lining-nums tabular-nums; text-align: center; min-width: 2ch; }
+.dock-count small { display: block; font-family: var(--text); font-size: var(--s-small); color: var(--muted); margin-top: 4px; }
+.dock-count.bump { animation: bump .5s ease; }
+@keyframes bump { 40% { transform: scale(1.25); } }
+.blocks { display: flex; gap: 12px; flex-wrap: wrap; }
+.bk { display: flex; flex-direction: column; gap: 5px; text-decoration: none; }
+.bk-row { display: flex; gap: 3px; }
+.bk i { width: 14px; height: 20px; border-radius: 3px; background: var(--surface); transition: background-color .3s ease, transform .3s ease; }
+.bk i.on { background: var(--red); }
+.bk i.pop { animation: pop .5s cubic-bezier(.3,1.7,.5,1); }
+@keyframes pop { 40% { transform: scale(1.5); } }
+.bk.done i { background: var(--lilac-deep); }
+.bk.done .bk-name { color: var(--red); }
+.bk-name { font-size: 0.8125rem; color: var(--muted); line-height: 1; white-space: nowrap; }
+.dock-msg { margin-top: 8px; font-size: var(--s-small); line-height: 1.35; }
+.dock-next { min-height: 46px; padding: 0 20px; font-size: var(--s-small); white-space: nowrap; }
+.group-more { display: block; margin-top: 6px; font-family: var(--display); font-style: italic; color: var(--ink); text-decoration-color: var(--lilac-deep); text-underline-offset: 4px; }
+.group-more:hover { color: var(--red); }
+.perf { height: 0; border-top: 6px dotted var(--lilac); margin: 0 0 24px; }
+.sheet-foot { text-align: center; font-size: var(--s-small); color: var(--muted); }
+
+/* ---------- FAQ ---------- */
+.faq { display: grid; grid-template-columns: 3fr 1fr 8fr; padding-block: clamp(120px, 14vw, 220px); }
+.faq h2 { font-size: clamp(2rem, 1.5rem + 1.8vw, 2.75rem); font-style: italic; }
+.faq-text { grid-column: 3; columns: 2; column-gap: 56px; }
+.faq-text p { break-inside: avoid; margin-bottom: 24px; }
+.faq-text b { font-weight: 500; color: var(--red); }
+
+/* ---------- footer ---------- */
+.foot { padding-block: 60px 32px; }
+.back { background: var(--paper); }
+.back .scallop.top { background-size: 100px 50px; height: 50px; margin-top: -50px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='50'%3E%3Cpath d='M0 50 A50 50 0 0 1 100 50 Z' fill='%23fcf9f8'/%3E%3C/svg%3E"); }
+.back-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: clamp(40px, 5vw, 72px) clamp(24px, 5vw, 80px) 28px; min-height: 420px; }
+.back h2 { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem); font-style: italic; margin-bottom: 22px; }
+.back .msg p { max-width: 40ch; margin-bottom: 14px; }
+.addr { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: var(--s-lead); padding-top: 140px; position: relative; }
+.addr a { text-decoration: underline; text-decoration-color: var(--lilac-deep); text-underline-offset: 6px; }
+.addr button { background: none; border: 0; padding: 0; font: 500 var(--s-small) var(--text); color: var(--red); text-decoration: underline; cursor: pointer; }
+.stamp { position: absolute; top: 0; right: 0; width: 96px; aspect-ratio: 3/4; background: var(--lilac); padding: 7px; }
+.stamp img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.imprint { grid-column: 1 / -1; text-align: center; font-size: var(--s-small); color: var(--muted); padding-top: 24px; }
+
+/* ---------- motion ---------- */
+.rise { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.js .rise.wait { opacity: 0; transform: translateY(24px); }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .js .rise.wait { opacity: 1; transform: none; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 860px) {
+  .bar nav { display: none; }
+  .avatar { width: 112px; }
+  .stripe { height: 36px; }
+  .card-body { gap: 20px; padding: 28px 20px 24px; }
+  .card h1 { font-size: clamp(2.25rem, 9.4vw, 3.25rem); }
+  .lede { font-size: var(--s-small); }
+  .chooser { grid-template-columns: 1fr; min-height: 0; }
+  .cells { grid-template-columns: 1fr; }
+  .sheet-section { grid-template-columns: 1fr; }
+  .sheet-side { position: static; }
+  .sheet-inner { padding: 28px 12px; }
+  .items { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile .body { padding: 10px 10px 0; }
+  .tile .acts { padding: 10px; flex-direction: column; align-items: stretch; }
+  .tile .have { justify-content: center; }
+  .tile .acts a { text-align: center; }
+  .dock-in { grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 12px 14px; border-radius: 18px; }
+  .dock-next { display: none; }
+  .dock-count { font-size: 2.25rem; }
+  .blocks { gap: 8px; }
+  .bk i { width: 8px; height: 18px; border-radius: 2px; }
+  .bk-row { gap: 2px; }
+  .bk-name { display: none; }
+  .blocks { flex-wrap: nowrap; }
+  .dock-msg { margin-top: 6px; }
+  .faq { grid-template-columns: 1fr; gap: 24px; }
+  .faq-text { grid-column: 1; columns: 1; }
+  .back-inner { grid-template-columns: 1fr; }
+  .back .scallop.top { background-size: 60px 30px; height: 30px; margin-top: -30px; }
+  .addr { padding-top: 0; }
+  .stamp { position: static; width: 64px; order: -1; }
+}
+</style>
 </head>
 <body>
 
-<!-- ============================================================
-     AMAZON PRODUCT LINKS: EDIT HERE
-     ============================================================
-     This is the ONLY place you need to paste your affiliate links.
-     Every product button on the page pulls its link from this list.
+<header class="wrap bar">
+  <a class="mark" href="#top">Michelle Lian</a>
+  <nav aria-label="Sections">
+    <a href="#kits">Which kit</a>
+    <a href="#list">The list</a>
+    <a href="#faq">Parent questions</a>
+  </nav>
+</header>
 
-     HOW TO EDIT:
-     1. Get your direct Amazon affiliate link for each product
-        (Amazon Associates Central > Product Links > Get Link).
-     2. Replace the text between the quotes with your real link.
-     3. Do NOT delete the quotes or the commas.
-     4. Leave everything below the "STOP EDITING HERE" line alone.
-
-     Each name below matches the bracket label your strategist gave you,
-     e.g. [STARTER_MAT_LINK], so it's easy to find the right spot.
-     ============================================================ -->
-<script>
-  const AMAZON_LINKS = {
-
-    // ---------- KIT 1: STARTER HOME PRACTICE KIT ----------
-    STARTER_MAT_LINK:        "https://amzn.to/4pKU3Yr",   // EDIT: Replace affiliate link — [https://amzn.to/4pKU3Yr] — Yoga mat
-    STARTER_BLOCKS_LINK:     "https://amzn.to/4fDJt0q",   // EDIT: Replace affiliate link — [https://amzn.to/4fDJt0q] — Yoga blocks
-    STARTER_STRAP_LINK:      "https://amzn.to/4fDMspE",   // EDIT: Replace affiliate link — [https://amzn.to/4fDMspE] — Stretch band / yoga strap
-    STARTER_FOAMROLLER_LINK: "https://amzn.to/4fEEnkA",   // EDIT: Replace affiliate link — [https://amzn.to/4fEEnkA] — Foam roller
-     STARTER_BLOCH_LINK: "https://link.amazon/B09jSMcBw",   // EDIT: Replace affiliate link — [https://amzn.to/4fEEnkA] — Bloch Dance Shoes
-       
-    // ---------- KIT 2: RECOVERY & COMFORT KIT ----------
-    RECOVERY_KNEEPADS_LINK:  "https://amzn.to/4hjmzhF",   // EDIT: Replace affiliate link — [https://amzn.to/4hjmzhF] — Slim knee pads
-    RECOVERY_WAIST_LINK:     "https://amzn.to/4bibg5r",   // EDIT: Replace affiliate link — [https://amzn.to/4bibg5r] — Lightweight waist support / lumbar warmer
-    RECOVERY_FOOTROLLER_LINK:"https://amzn.to/3TYkHAU",   // EDIT: Replace affiliate link — [https://amzn.to/3TYkHAU] — Foot roller
-    RECOVERY_CHIRP_LINK:"https://amzn.to/4wn7IHs",   // EDIT: Replace affiliate link — [https://amzn.to/4wn7IHs] — Chirp Wheel
-
-    // ---------- KIT 3: FULL TRAINING UPGRADE KIT ----------
-    UPGRADE_BARRE_LINK:      "https://link.amazon/B05TiyN4t",   // EDIT: Replace affiliate link — [https://amzn.to/4hyfppA] — Portable dance barre
-    UPGRADE_BARRE_PORTABLE_LINK:      "https://link.amazon/B0gQYaa4G",   // EDIT: Replace affiliate link — [https://amzn.to/4hyfppA] — Portable dance barre
-    UPGRADE_WEIGHTS_LINK:    "https://amzn.to/4wZ6K42",   // EDIT: Replace affiliate link — [https://amzn.to/4wZ6K42] — Ankle / wrist weights
-    UPGRADE_MIRROR_LINK:      "https://amzn.to/45s5XwK",   // EDIT: Replace affiliate link — [https://amzn.to/45s5XwK] — Mirror
-    UPGRADE_BAG_LINK:        "https://amzn.to/4fDnEy6",   // EDIT: Replace affiliate link — [https://amzn.to/4fDnEy6] — Dance / yoga gear bag
-    UPGRADE_BRAZYN_LINK:        "https://amzn.to/4pMfDLR",   // EDIT: Replace affiliate link — [https://amzn.to/4pMfDLR] — Brazyn Collapsible Roller
-     UPGRADE_COMPRESSIONSOCKS_LINK:     "https://amzn.to/3Tvciou",   // EDIT: Replace affiliate link — [https://amzn.to/4pMfDLR] — Brazyn Collapsible Roller
-     UPGRADE_INFRAKNEE_LINK:     "https://amzn.to/4fE79mV",   // EDIT: Replace affiliate link — [https://amzn.to/4pMfDLR] — Brazyn Collapsible Roller
-     UPGRADE_INFRAWAIST_LINK:     "https://amzn.to/4yQvNbj",   // EDIT: Replace affiliate link — [https://amzn.to/4pMfDLR] — Brazyn Collapsible Roller
-     UPGRADE_DENSITY_FOAMROLLER_LINK: "https://amzn.to/4hfI0iR",   // EDIT: Replace affiliate link — [https://amzn.to/4fEEnkA] — High Density Foam roller
-     UPGRADE_PILATES_BALL_LINK: "https://link.amazon/B0ad1eKsR",   // EDIT: Replace affiliate link — [https://amzn.to/4fEEnkA] — High Density Foam roller
-
-     // ---------- KIT 4: Nutrition Support ----------
-     NUTRI_COLLAGEN_LINK:     "https://amzn.to/44XFQxG",   // EDIT: Replace affiliate link — [https://amzn.to/4pMfDLR] — Brazyn Collapsible Roller
-     NUTRI_PROTEIN_LINK:     "https://amzn.to/4fQKmDg",   // EDIT: Replace affiliate link — [https://amzn.to/4pMfDLR] — Brazyn Collapsible Roller
-
-    // ---------- OPTIONAL: kit-level "see the full list" links ----------
-    // These are optional secondary links shown under each kit. If you don't
-    // have an Amazon Idea List / Storefront link for a kit, just leave "#" —
-    // the small text link will still show but won't go anywhere useful, so
-    // it's best to either fill these in or delete the .kit-fulllist block
-    // for that kit further down in the HTML.
-    STARTER_KIT_FULLLIST_LINK:  "https://www.amazon.com/hz/wishlist/ls/YSS2BEV4MC5I?&linkCode=ll2&tag=chad9483-20&linkId=10488539c40c0975e16f0cfe2af01cf9&language=en_US&ref_=as_li_ss_tl",   // EDIT: Optional — full Starter Kit list link
-    RECOVERY_KIT_FULLLIST_LINK: "https://www.amazon.com/hz/wishlist/ls/YPO0DSHI7OE3?&linkCode=ll2&tag=chad9483-20&linkId=ae93553d33ed0643a921f501fdb392eb&language=en_US&ref_=as_li_ss_tl",   // EDIT: Optional — full Recovery Kit list link
-    UPGRADE_KIT_FULLLIST_LINK:  "https://www.amazon.com/hz/wishlist/ls/2COSIA16KGJHJ?&linkCode=ll2&tag=chad9483-20&linkId=b43f18c536cae841d7f56f7e4b3cc63f&language=en_US&ref_=as_li_ss_tl",    // EDIT: Optional — full Upgrade Kit list link
-    NUTRI_KIT_FULLLIST_LINK:  "https://www.amazon.com/hz/wishlist/ls/5SGHG8ZMZING?&linkCode=ll2&tag=chad9483-20&linkId=59f3cc2d806526099b96e21f9a34a1d4&language=en_US&ref_=as_li_ss_tl",    // EDIT: Optional — full Upgrade Kit list link
-
-  };
-  // ---------------------- STOP EDITING HERE ----------------------
-
-  // This runs automatically after the page loads.
-  // It finds every link with a data-link tag and fills in the real URL.
-  // You do NOT need to edit anything below this line.
-  window.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll("[data-link]").forEach(function (el) {
-      const key = el.getAttribute("data-link");
-      if (AMAZON_LINKS[key]) {
-        el.setAttribute("href", AMAZON_LINKS[key]);
-      }
-    });
-  });
-</script>
-
-<div class="wrap">
-
-  <!-- ============================================================
-       HERO SECTION — top of page, first thing visitors see
-       ============================================================ -->
-  <section class="hero">
-    <div class="avatar">ML</div>
-
-    <!-- EDIT: Change this name -->
-    <div class="name">Michelle Lian</div>
-
-    <!-- EDIT: Change this credential line -->
-    <div class="credential">Professional Dancer &amp; Children's Flexibility Coach</div>
-
-    <!-- EDIT: Change this headline -->
-    <h1>My Recommended<br>Practice Products</h1>
-
-    <!-- EDIT: Change this subheadline -->
-    <p class="subhead">The exact products I recommend for safe, effective home practice — organized by kit.</p>
-
-    <!-- Required Amazon disclosure — keep this wording, keep it near the top -->
-    <div class="disclosure">As an Amazon Associate I earn from qualifying purchases.</div>
-  </section>
-
-  <!-- EDIT: Change this short intro sentence, or remove the whole <p> if you don't want one -->
-  <p class="intro">Tap any product below to see it on Amazon. Start with the kit that matches where your dancer is right now.</p>
-
-  <!-- ============================================================
-       KIT 1 — STARTER HOME PRACTICE KIT
-       ============================================================ -->
-  <section class="section kit-block" id="starter-kit">
-    <!-- EDIT: Update "best for" label -->
-    <div class="best-for">Best for: brand-new students starting home practice</div>
-
-    <!-- EDIT: Change kit name here -->
-    <h3>Starter Home Practice Kit</h3>
-
-    <!-- EDIT: Change kit description here -->
-    <p class="kit-desc">The simple basics I hand every new student — a mat, blocks, and a stretch band to begin safe practice at home.</p>
-
-    <!-- Disclosure reminder placed right above the product cards, so it's
-         visible BEFORE a visitor can click any product link in this kit -->
-    <div class="affiliate-note">Affiliate links below.</div>
-
-    <!-- ============================================================
-         PRODUCT CARD GRID — stacks 1-per-row on mobile,
-         2-per-row on larger screens. Add/remove whole
-         <div class="product-card">...</div> blocks to add/remove items. -->
-    <div class="product-grid">
-
-      <!-- ---------- Product 1: Yoga mat ---------- -->
-      <div class="product-card">
-        <!-- EDIT: Change product name here -->
-        <span class="product-name">Yoga Mat</span>
-        <!-- EDIT: Change product note here -->
-        <span class="product-why">For a soft, non-slip surface to stretch on at home</span>
-        <!-- EDIT: Replace affiliate link here (data-link key) / change button text here -->
-        <a class="product-btn" href="#" data-link="STARTER_MAT_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
+<main id="top">
+  <section class="wrap hero" aria-labelledby="h1">
+    <div class="card rise">
+      <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-body">
+        <div class="avatar"><img src="data:image/webp;base64,UklGRiwMAABXRUJQVlA4ICAMAADQVwCdASrwAPAAPpVCnEilpCkhLjTagSASiWdu3V1h6MAHk1kUyBKFd0Gkr6NigTLIuDfCHnUFZKbs0riT9Pk6jGPH35YqE05YK5PIqHvsWfT6Vpgbg9lDYa8vlM4VEXofkoDomYNNdE+3FizvcP2FWmJq2abZH2am+YLXslqd1AwHJEjn947gL2XFrEaARE5CnM2jtot+YPww/Zx8Qa4hpuXenxWERBtrZEZgtbx5C0ojWD/UaUvy9q/upOp+HYzWWXEOjVTOldjAVlNBXL9BweWKGRGUOLUb4xeG8cD4WpFb4jUua4LzAiNLigOuZ1O2VW6PymJiMND1l78FlOj4O1bObXMkUHC3lgqztcrJ++OCyQSsykw4qgzZnzSBfAqYl5MDX+80QESMfHRpiUen+mfGiW28WI+9VevQurVyrvJLHLMckWVQYTnJkao/RAn0z+94Dki6HchdvIgdQ2JzACocduRUFanGUKoV6JKqslAxD3iqADaclL5epoPIvcfUj/raby7rNVqDSCnGBJEp1Vlv9wObSnYmj/l1mK9QhEXT3vW+JygQe3O3K1L4OHKFC7Les/ZK6l61zkmH/7oh3YSq5NbG3/xD3kbRUQY3vZ/I2dv1NeUwaRVdmW6iMEjgbzm9e6J/U0kC53wV+718uNj+qx4Hg8akBYplh+ba7JPyVh2jvmcoCPd0DbmLMto14FbTyplEiVBj+epEsCD4aygxfWo3AoiiNIhTCDvHgNlR4o3wfaExWztk5RsjPEBUzt5CeWZVzXwLqYtIZOcL8loLI2uCAcjehIZ+pk2Mz+u1ct0FhRqs+hu061LfUgVX7+iq0IQtsSOGuWXKmTDmnTS5E2xhg4xYim8G9goqrEL/jZ3E+lAXTQnvWWDWgIo21gHHhCVbXTVbv0lvrxSPOMJybcpv8mOdYCW6WsAU9/+JYfIGZQAA/vpmgNUp38DrymnaqRXmkGhL1+1nK32N7SVk7k1x4du+LRJIuFZg3SWPVa9bpieVyEg3Pcjm+okgbikRgQyHD+6FdKhqQUyd5uSjVn8gx8WsYs/Mir5+qkh+zXCAG2ljifeT0VtxRhjRoTsMUXUhzLI9k0zvqQ9DgjdPrUUjnyQBFD7GU4yVJqC75NN0A76YElBOqoVbvgwUNX3iD1E/vqlcEm4qOU3XX/ci7JC1TK6QJCM4FiHg1NlQdbG/mn54AOABXP9R8NH0FVgCUO/iMPNWLdr3K/HtVoSwKOaChB3c1saWuJUUxMHgDXPRAea2PpzESDjsFvSX6VxcqZdu+HqJSNKZlBsqhpmwqnxAfLHK+yAF5GyO5UeO5zizR+hs67Kc1+02xUJ4YjlAkZSvxK/1joOLBCNfqyGFVKsKAFdSFOkI0uwLos1dVk+uPdot9Mkf5WsLBVj41Yei8gjjaJ/35oiclU6/rN8wTnz2EkqEALBsopksjJnpUX3Dcud3oh2mv+xDtuaQfmltNpiT+xSJ7xmzW0kuKGiMgraeOCMSokTLKy4cNrKCC3Js91/EIDwknejEJiD4st9tBovhUCWKFulUlRP5OmyN8qxB0ki8u+QQVyEQ9U1M1NATzPh1RKXpheBG7YJ/oUb2Ybw8IRCoTMxqGwlIhQLX0LBAoxXB9GhrUqQF9ftM535gAxctXcdps5t9KpW/A4xwZIufFEl8jOBpVaGF7T/KjPQqHCu4ynBt097+YnhWXL9zFVq+BW+fX3bXe69JC9clkoqb7ZjTvq+C5aqXt6sV4gDQWXrBUXMah8XMCRuzp7Tng0YE2UNqEo5zmiQY7w8gQu1d7oTPYVl0HJlvetQ7A4dfhSTMgbZSFA7/TEN5X/4CphGbllE///UVJB80X+H+/Tjloyxhhv1DUpxhAJ3qox/QdIigm2HQCHEnDYYGmgImoqCqN+qM9ttjryi5q8h5oGqhKyx0172tk30Vwpj/627+ONTHSoyxItsolOtUBojxTD+5pFwF1ZxTdwHSCjPkjcmqLckfiRdOZPwK2+Rju6eVFHxJ+BYC0qs+MDZj1glG5Vsz1/6ZoIq2vSu5cq4T3C5WvqFWQqhkyMJIZ8uwsHkMy1luj95cbG6vQd6VoJzymby8jYsE0thKa+jsDk75xKRMJAUPfG2N4ODtjqWT6Q93nw5HsNMxkYknuRkhCn1x8HOAImmnLNNEDEG1g6/VNlTtZl7T6xmrKh6hIbdY6O0/4wr/wav8O/vF7MgXX8532vv0uDomXwavJH3mh3BBwMYcsSVWyrJ8Ya9DFJYio1G9bU28AvGUmCoEN7qNOzWVmag1hGaaARhp6Ieb3tGcj9KamITia5g/s/bU61qag89jhgamI2Zv24GoX1K7F05EktNr+NNy/loy7Vf0G/8TA+TogNzYGKXO+h9faBuu8mJmfPoCtQTG+9arx0D9z4YRYo5nvCJj4yYyosZRhc3dtTSMbZwgvrVQzZJKptrhDBcK9SNcDRMVbQWClj71aMVYRGKtGhZG5ZaXUNJ8KRON5lYKk3sNn46x1BEjNVscbOAuxTqUnJWIQTZO15cSo4QV8cKRXRD7KUDMpmy3Ui3y7q7CGd1EM8hSuSQf6R4apTvxbUvbLghCuIqcpumnYCHXu+Wt4vgPd/HIf91+Uy0EA0MIDKl/wpDALTuNAl/dEWFE+3fNxdDsMIy+KkI4Hk7oxv24SBhu+4O4JVdV5S72MiTSjjrpV7U6zVK36sQazI10qfx6V2pKFkIg1pC3v2mlB0khXCqQGyA7vjJjgD+eNWCGixP9OcgG2PO30LdOz/Qh6uXGd1Q2m24HHLI8JTLx1u1MIsvRg1I5u59cKKWXfM7attJXxD2OYahNadxS3jPtr7uwO83fr6xACOUMSc4XAgplhd21HPKQLqoiJaxZqcAeOK1Oejad7KX0TphB7v+9UDJUSTZKCB+Cobqkt5WePXlSOnzEYjg/f9z0z3aCHT49I2t0uxRzTDFJnt0UWgwCmZsZzsMOWBCuo7lo7k4WHUnob+8XbgQtD+WxutUX1awHziVLwXHPZ/1o3Q/zaL6yHaw7SdNGqG1sXmaFpjS9lhjwc25vM/J8BxLU2WJTx33sgpsoMPujpKNzTtaqPEstbDt+AsYs5Ac8ikyFHgMgGp++Qi3imINxr2aMxfwtPY+FoBK08OLjZEGsfW569kpeBj/qYH+qZNKc5Noz7f1bMQl/Dg7Znkn6/a/U9l4cil0RYiFiUhGgIeva9Suv3XhzNzFzeR56Rgrkpra9UIclh8mwpqb+hl0B1KB+Oe/yd8uj4GrupU09qqwiRT3mmsy09BQiFZnjuM4aKR86OkvwW3Yif1DNTbpDbw1s7lFGm7SmKDaitx5ZuFEomFXOqyhjB2p5DeAnaLdCL3iqA5wNROEe0vTinj+Gw34h0vbW0fTfTmOKMGkgyL3DiOyKaWjPAlJeHJ/dbwe90Gn3JSLKUXIig9+7cfILbEc2A7TULSnXSABGl/3PKTaJhXZxs3nxnNAoUgcEse6YKcuQO0Xm4+iXBZWobB0OOP+m1APjwaL7C6xAXL6A2ersPPL0uxscE1lNFsKC+wQj5u5W9l+ZGbjCuc+SoIXHmIj0vLsJD7hWm1fzzArWZCA83RAV+0ffmUPttXeRzhsshy0tLcRf5fhFOFwBpMjPVd0JubGPhDIpS8PzEoRph0LNyAonzFjJWTiPoIJ2nYaYBLOOdAnPZORKxQSHilx9biUFR5htd0wC2opyAdNOyxoBMcRCdLY+BaT8mv+Vx6gsacgTQhTHPsg6N8hZXm+BkIlO6kbn0MPlwoVKT+KrLaYsL9l+gekeYcGN01TZOEBAJS7/KXLGxwxnnV7n+Fi4cnMWhOTaJVkNs+F2EaPK8Fv2sPrrUZcQd8gKEvXBAOkSc8A+UpBWhqpceO8QR51mTA7uBDDKoKj1l0bX61LQxPxitPurEIP/IAk/3KmOPP6BtbtrLxxTHuOZ8Zv9j63/lLtocZtZsOTkFh2Y8i5aj6NLam2uRnk6eLZaZfDd5nYMQUn28QPmIMlaX0aapFP+m0pZQqQKn1wvYBoz/cVI0qWUoub6HXDRdeL8IT2JaonXYrTsfaxVmckR4HPOhe4h4Vy9pyzO+TqjB7BcCmXXhx2CTHSldYPv2mgXyXLzQAAAAA==" alt="Michelle Lian" width="168" height="168"></div>
+        <p class="wordmark">Michelle Lian<small>Professional dancer and children's flexibility coach</small></p>
+        <h1 id="h1">Practice kits for young dancers</h1>
+        <p class="lede">The exact products I recommend for safe, effective home practice, organized by kit. Start with the kit that matches where your dancer is right now.</p>
+        <p class="disc">As an Amazon Associate I earn from qualifying purchases.</p>
+        <a class="btn btn-red" href="#list">Start with the Starter Kit</a>
+        <div class="card-links">
+          <a href="#kits">Which kit fits</a>
+          <a href="#list">The full list</a>
+          <a href="#faq">Parent questions</a>
+        </div>
       </div>
-
-      <!-- ---------- Product 2: Yoga blocks ---------- -->
-      <div class="product-card">
-        <span class="product-name">Yoga Blocks</span>
-        <span class="product-why">To support proper form or leveling up while stretching</span>
-        <a class="product-btn" href="#" data-link="STARTER_BLOCKS_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-      <!-- ---------- Product 3: Stretch band / yoga strap ---------- -->
-      <div class="product-card">
-        <span class="product-name">Stretch Band / Yoga Strap</span>
-        <span class="product-why">To safely deepen a stretch without forcing it</span>
-        <a class="product-btn" href="#" data-link="STARTER_STRAP_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-       <!-- ---------- Product 4: Foam roller ---------- -->
-      <div class="product-card">
-        <span class="product-name">Foam Roller</span>
-        <span class="product-why">For muscle activation before class and tight legs after a long practice</span>
-        <a class="product-btn" href="#" data-link="STARTER_FOAMROLLER_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-     <!-- ---------- Product 5: Dance Shoes ---------- -->
-      <div class="product-card">
-        <span class="product-name">Bloch Dance Slippers</span>
-        <span class="product-why">Bloch Dance since 1932</span>
-        <a class="product-btn" href="#" data-link="STARTER_BLOCH_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
     </div>
+      </section>
 
-    <!-- OPTIONAL: kit-level "see it all in one list" link. Delete this whole
-         <div class="kit-fulllist">...</div> block if you don't want it.
-         This is a small secondary text link only — the product cards above
-         stay the main clickable elements. -->
-    <div class="kit-fulllist">
-      <a href="#" data-link="STARTER_KIT_FULLLIST_LINK" target="_blank" rel="noopener sponsored">See the full Starter Kit list &rarr;</a>
+  <section class="chooser" id="kits" aria-labelledby="kits-h">
+    <div class="plate rise"><div class="kit-grid" id="kit-grid"></div></div>
+    <div class="chooser-text rise">
+      <div>
+        <h2 id="kits-h">Which kit fits?</h2>
+        <div class="tabs" role="tablist" aria-label="Kits">
+          <button role="tab" id="t-starter" aria-selected="true" aria-controls="kit-panel" data-kit="starter">Starter</button>
+          <button role="tab" id="t-recovery" aria-selected="false" aria-controls="kit-panel" data-kit="recovery" tabindex="-1">Recovery</button>
+          <button role="tab" id="t-upgrade" aria-selected="false" aria-controls="kit-panel" data-kit="upgrade" tabindex="-1">Upgrade</button>
+        </div>
+      </div>
+      <div id="kit-panel" role="tabpanel" aria-labelledby="t-starter">
+        <p class="kit-title" id="kit-title">Starter Home Practice Kit</p>
+        <p class="kit-for" id="kit-for">For brand-new students.</p>
+        <p class="kit-desc" id="kit-desc"></p>
+        <p class="kit-items" id="kit-items"></p>
+      </div>
+      <div class="cells">
+        <a class="btn btn-ink" id="kit-jump" href="#g-starter">See it on the list</a>
+        <a class="btn btn-soft" id="kit-amazon" href="#" target="_blank" rel="noopener sponsored">Full kit on Amazon</a>
+      </div>
     </div>
   </section>
 
-  <hr class="divider">
-
-  <!-- ============================================================
-       KIT 2 — RECOVERY & COMFORT KIT
-       ============================================================ -->
-  <section class="section kit-block" id="recovery-kit">
-    <!-- EDIT: Update "best for" label -->
-    <div class="best-for">Best for: sore muscles &amp; recovery between classes</div>
-
-    <!-- EDIT: Change kit name here -->
-    <h3>Recovery &amp; Comfort Kit</h3>
-
-    <!-- EDIT: Change kit description here -->
-    <p class="kit-desc">What I recommend for easing tight muscles and sore knees before, during, and after practice, so your little dancer is ready to shine again.</p>
-
-    <div class="affiliate-note">Affiliate links below.</div>
-
-    <div class="product-grid">
-
-      <!-- ---------- Product 1: Slim knee pads ---------- -->
-      <div class="product-card">
-        <!-- EDIT: Change product name here -->
-        <span class="product-name">Slim Knee Pads</span>
-        <!-- EDIT: Change product note here -->
-        <span class="product-why">To protect knees during floor work and stretching</span>
-        <!-- EDIT: Replace affiliate link here (data-link key) / change button text here -->
-        <a class="product-btn" href="#" data-link="RECOVERY_KNEEPADS_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
+  <div class="sheet-band">
+    <section class="wrap sheet-section" id="list" aria-labelledby="list-h">
+      <div class="sheet-side rise">
+        <h2 id="list-h">The practice list</h2>
+        <p>Tap "I have this" on everything your dancer already owns. The tracker at the bottom of the screen keeps count and shows what to get next. All product links are affiliate links.</p>
       </div>
+      <article class="sheet" aria-label="Practice list">
+        <div class="scallop top" aria-hidden="true"></div>
+        <div class="sheet-inner">
+          <div class="sheet-head">
+            <h3>Michelle's list</h3>
+            <p>Home practice, by kit</p>
+          </div>
+          <div id="groups"></div>
+          <div class="perf" aria-hidden="true"></div>
+          <p class="sheet-foot">Prices and availability may change on Amazon.</p>
+        </div>
+        <div class="scallop bot" aria-hidden="true"></div>
+      </article>
+    </section>
+  </div>
 
-      <!-- ---------- Product 2: Lightweight waist support / lumbar warmer ---------- -->
-      <div class="product-card">
-        <span class="product-name">Lightweight Waist Support</span>
-        <span class="product-why">A gentle lumbar warmer for comfort during backbend work</span>
-        <a class="product-btn" href="#" data-link="RECOVERY_WAIST_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-     <!-- ---------- Product 3: Foot roller ---------- -->
-      <div class="product-card">
-        <span class="product-name">Foot Roller</span>
-        <span class="product-why">To ease tired feet after practice</span>
-        <a class="product-btn" href="#" data-link="RECOVERY_FOOTROLLER_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-     <!-- ---------- Product 4: Chirp Wheel ---------- -->
-      <div class="product-card">
-        <span class="product-name">Chirp Wheel</span>
-        <span class="product-why">Crafted to delivers pressure to the muscles along the spine</span>
-        <a class="product-btn" href="#" data-link="RECOVERY_CHIRP_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-    <div class="kit-fulllist">
-      <a href="#" data-link="RECOVERY_KIT_FULLLIST_LINK" target="_blank" rel="noopener sponsored">See the full Recovery Kit list &rarr;</a>
+  <section class="wrap faq" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" class="rise">Parent questions</h2>
+    <div class="faq-text rise">
+      <p><b>Do I need everything on this page?</b> No. Start with the Starter Home Practice Kit. That alone covers what most new students need.</p>
+      <p><b>Is this appropriate for my child's age?</b> I teach students ages 7 to 13 and choose products with that range in mind. Feel free to ask me directly about your child.</p>
+      <p><b>Do these replace warming up before stretching?</b> No. They support home practice alongside regular class, and warming up still comes first.</p>
+      <p><b>Will you get a commission if I buy?</b> Yes, at no extra cost to you. It's how I keep making free tutorials and homework guides.</p>
+      <p><b>Are these affiliate links?</b> Yes, every product link on this page is. Prices and availability on Amazon are accurate as of the date you view them and may change.</p>
     </div>
   </section>
+</main>
 
-  <hr class="divider">
-
-  <!-- ============================================================
-       KIT 3 — FULL TRAINING UPGRADE KIT
-       ============================================================ -->
-  <section class="section kit-block" id="upgrade-kit">
-    <!-- EDIT: Update "best for" label -->
-    <div class="best-for">Best for: serious students upgrading their home setup</div>
-
-    <!-- EDIT: Change kit name here -->
-    <h3>Full Training Upgrade Kit</h3>
-
-    <!-- EDIT: Change kit description here -->
-    <p class="kit-desc">A more complete home practice setup for students ready to train seriously between classes.</p>
-
-    <div class="affiliate-note">Affiliate links below.</div>
-
-    <div class="product-grid">
-         
-      <!-- ---------- Product 0: Pilates Ball ---------- -->
-      <div class="product-card">
-        <!-- EDIT: Change product name here -->
-        <span class="product-name">Pilates Ball</span>
-        <!-- EDIT: Change product note here -->
-        <span class="product-why">Better control for knee & ankle squeezes</span>
-        <!-- EDIT: Replace affiliate link here (data-link key) / change button text here -->
-        <a class="product-btn" href="#" data-link="UPGRADE_PILATES_BALL_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
+<footer class="wrap foot" aria-labelledby="foot-h">
+  <div class="back rise">
+    <div class="scallop top" aria-hidden="true"></div>
+    <div class="back-inner">
+      <div class="msg">
+        <h2 id="foot-h">See you in class</h2>
+        <p>Practice at home is there to support what we do in the studio. Start small and add pieces as your dancer grows.</p>
+        <p>As an Amazon Associate, I earn from qualifying purchases.</p>
       </div>
-         
-      <!-- ---------- Product 1: Portable dance barre ---------- -->
-      <div class="product-card">
-        <!-- EDIT: Change product name here -->
-        <span class="product-name">Portable Dance Barre</span>
-        <!-- EDIT: Change product note here -->
-        <span class="product-why">For practicing at home without a studio</span>
-        <!-- EDIT: Replace affiliate link here (data-link key) / change button text here -->
-        <a class="product-btn" href="#" data-link="UPGRADE_BARRE_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
+      <div class="addr">
+        <div class="stamp" aria-hidden="true"><img id="stamp" alt="" width="82" height="110"></div>
+        <span id="email">michelle.xu.lian@gmail.com</span>
+        <button type="button" id="copy-email">Copy email address</button>
+        <a href="https://www.youtube.com/@MichelleLian_Dance" target="_blank" rel="noopener">YouTube: @MichelleLian_Dance</a>
       </div>
-
-       <!-- ---------- Product 2: Portable dance barre ---------- -->
-      <div class="product-card">
-        <!-- EDIT: Change product name here -->
-        <span class="product-name">Foldable Freestanding Dance Barre</span>
-        <!-- EDIT: Change product note here -->
-        <span class="product-why">Easy folding for space saving </span>
-        <!-- EDIT: Replace affiliate link here (data-link key) / change button text here -->
-        <a class="product-btn" href="#" data-link="UPGRADE_BARRE_PORTABLE_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-      <!-- ---------- Product 3: Ankle / wrist weights ---------- -->
-      <div class="product-card">
-        <span class="product-name">Ankle / Wrist Weights</span>
-        <span class="product-why">To add light resistance for strength-focused drills</span>
-        <a class="product-btn" href="#" data-link="UPGRADE_WEIGHTS_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-      <!-- ---------- Product 4: Mirror ---------- -->
-      <div class="product-card">
-        <span class="product-name">Mirror</span>
-        <span class="product-why">Check yourself out for better precision</span>
-        <a class="product-btn" href="#" data-link="UPGRADE_MIRROR_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-      <!-- ---------- Product 5: Dance / yoga gear bag ---------- -->
-      <div class="product-card">
-        <span class="product-name">Dance / Yoga Gear Bag</span>
-        <span class="product-why">To keep everything organized for class and practice</span>
-        <a class="product-btn" href="#" data-link="UPGRADE_BAG_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-     <!-- ---------- Product 6: Brazyn Morph Foam Roller ---------- -->
-      <div class="product-card">
-        <span class="product-name">Brazyn Morph Foam Roller</span>
-        <span class="product-why">Collapsible travel foam roller</span>
-        <a class="product-btn" href="#" data-link="UPGRADE_BRAZYN_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-     <!-- ---------- Product 7: High Density Foam Roller ---------- -->
-      <div class="product-card">
-        <span class="product-name">High Density Foam Roller</span>
-        <span class="product-why">High density ridges for deep tissue relaxation</span>
-        <a class="product-btn" href="#" data-link="UPGRADE_DENSITY_FOAMROLLER_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-     <!-- ---------- Product 8: Cotton Compression Socks ---------- -->
-      <div class="product-card">
-        <span class="product-name">Cotton Compression Socks</span>
-        <span class="product-why"> Improve blood flow and give your legs supportive compression</span>
-        <a class="product-btn" href="#" data-link="UPGRADE_COMPRESSIONSOCKS_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-     <!-- ---------- Product 9: Infrared Knee Massager ---------- -->
-      <div class="product-card">
-        <span class="product-name">Infrared Knee Massager</span>
-        <span class="product-why"> 4-in-1 cordless knee brace with red light and massage therapy</span>
-        <a class="product-btn" href="#" data-link="UPGRADE_INFRAKNEE_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-      
-     <!-- ---------- Product 10: Infrared Waist Massager ---------- -->
-      <div class="product-card">
-        <span class="product-name">Infrared Waist Belt</span>
-        <span class="product-why"> Cordless triple therapy for effective back pain relief</span>
-        <a class="product-btn" href="#" data-link="UPGRADE_INFRAWAIST_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-    <div class="kit-fulllist">
-      <a href="#" data-link="UPGRADE_KIT_FULLLIST_LINK" target="_blank" rel="noopener sponsored">See the full Upgrade Kit list &rarr;</a>
+      <p class="imprint">Michelle Lian · Professional dancer and children's flexibility coach · Photo of Michelle: Shen Yun Performing Arts</p>
     </div>
-  </section>
+  </div>
+</footer>
 
-  <hr class="divider">
-
-      <!-- ============================================================
-       KIT 4 — Nutirional Support
-       ============================================================ -->
-  <section class="section kit-block" id="upgrade-kit">
-    <!-- EDIT: Update "best for" label -->
-    <div class="best-for">Best for:  Building strength and healthy joints</div>
-
-    <!-- EDIT: Change kit name here -->
-    <h3>Nutritional Support</h3>
-
-    <!-- EDIT: Change kit description here -->
-    <p class="kit-desc">Nutritional supports to keep energy steady & joints recovering</p>
-
-    <div class="affiliate-note">Affiliate links below.</div>
-
-    <div class="product-grid">
-
-      <!-- ---------- Product 1: Collagen (Unflavored) ---------- -->
-      <div class="product-card">
-        <!-- EDIT: Change product name here -->
-        <span class="product-name">Collagen Powder</span>
-        <!-- EDIT: Change product note here -->
-        <span class="product-why">Support joint tissue growth for healthy movement</span>
-        <!-- EDIT: Replace affiliate link here (data-link key) / change button text here -->
-        <a class="product-btn" href="#" data-link="NUTRI_COLLAGEN_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-      <!-- ---------- Product 2: Protein Powder ---------- -->
-      <div class="product-card">
-        <span class="product-name">Protein Powder</span>
-        <span class="product-why">Organic, vegan protein powder without artificial sweeteners for Bloat-free Gluten-free easy protein intake</span>
-        <a class="product-btn" href="#" data-link="NUTRI_PROTEIN_LINK" target="_blank" rel="noopener sponsored">View on Amazon</a>
-      </div>
-
-    <div class="kit-fulllist">
-      <a href="#" data-link="NUTRI_FULLLIST_LINK" target="_blank" rel="noopener sponsored">See the full Upgrade Kit list &rarr;</a>
+<div class="dock" id="dock" aria-label="Practice kit tracker">
+  <div class="dock-in">
+    <p class="dock-count" aria-live="polite"><span id="dock-n">22</span><small>to go</small></p>
+    <div>
+      <div class="blocks" id="blocks"></div>
+      <p class="dock-msg" id="dock-msg"></p>
     </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- ============================================================
-       FAQ SECTION
-       ============================================================ -->
-  <section class="section">
-    <div class="section-eyebrow">Questions</div>
-    <div class="section-title">Parent FAQ</div>
-
-    <!-- EDIT: Add, remove, or change FAQ questions below -->
-    <details>
-      <summary>Do I need everything on this page?</summary>
-      <p>No. Start with the Starter Home Practice Kit — that alone covers what most new students need.</p>
-    </details>
-    <details>
-      <summary>Is this appropriate for my child's age?</summary>
-      <p>I teach students ages 7–13 and choose products with that range in mind. Feel free to ask me directly about your specific child.</p>
-    </details>
-    <details>
-      <summary>Do these replace warming up before stretching?</summary>
-      <p>No — these support home practice alongside regular class, not a replacement for warming up first.</p>
-    </details>
-    <details>
-      <summary>Will you get a commission if I buy?</summary>
-      <p>Yes, at no extra cost to you. It's how I keep making free tutorials and homework guides.</p>
-    </details>
-  </section>
-
-  <hr class="divider">
-
-  <!-- ============================================================
-       DISCLOSURE SECTION — full, clearly-labeled disclosure.
-       Keep this exact required sentence somewhere visible on the page.
-       ============================================================ -->
-  <section class="section">
-    <div class="section-eyebrow">Disclosure</div>
-    <div class="disclosure-section">
-      <!-- Required Amazon wording — do not change this sentence -->
-      <p><strong>As an Amazon Associate I earn from qualifying purchases.</strong><br>
-      Product prices and availability shown on Amazon are accurate as of the date you view them and are subject to change. All product links on this page are affiliate links.</p>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       FOOTER
-       ============================================================ -->
-  <footer>
-    <!-- EDIT: Change name -->
-    <div class="brand">Michelle Lian</div>
-    <div>Professional Dancer &amp; Children's Flexibility Coach</div>
-
-    <!-- Required Amazon disclosure — keep this wording -->
-    <p class="full-disclosure">
-      As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date shown on Amazon and are subject to change.
-    </p>
-
-    <!-- EDIT: Social links are hidden for now. To turn them back on, delete the
-         "<!--" right below this line and the "--></footer>
-        
-    <div class="social-links">
-      <a href="https://youtube.com/PLACEHOLDER" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://instagram.com/PLACEHOLDER" target="_blank" rel="noopener">Instagram</a>
-      <a href="michelle.xu.lian@gmail.com.com">Contact</a>
-    </div>
-
-  </footer>
-
+    <a class="btn btn-red dock-next" id="dock-next" href="#list">Next</a>
+  </div>
 </div>
+
+<script>
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Product photos load straight from Amazon. To change one, paste a new image link here.
+const IMG = {
+ "roller": "https://m.media-amazon.com/images/I/61U6rhTLbXL._AC_SL500_.jpg",
+ "slippers": "https://m.media-amazon.com/images/I/71pT5rTo-iL._AC_SL500_.jpg",
+ "kneepads": "https://m.media-amazon.com/images/I/516CjEuocGL._AC_SL500_.jpg",
+ "waist": "https://m.media-amazon.com/images/I/71ySufBC5aL._AC_SL500_.jpg",
+ "mat": "https://m.media-amazon.com/images/I/71yyYvlr9JL._AC_SL500_.jpg",
+ "blocks": "https://m.media-amazon.com/images/I/71QV9eS-6tL._AC_SL500_.jpg",
+ "strap": "https://m.media-amazon.com/images/I/6146XyoiuLL._AC_SL500_.jpg",
+ "footroller": "https://m.media-amazon.com/images/I/51ctQxrdiuL._AC_SL500_.jpg",
+ "chirp": "https://m.media-amazon.com/images/I/41fGcg2QpJS._AC_SL500_.jpg",
+ "pilates": "https://m.media-amazon.com/images/I/719l6Tupa8L._AC_SL500_.jpg",
+ "barre": "https://m.media-amazon.com/images/I/6136G2nkl3L._AC_SL500_.jpg",
+ "barre2": "https://m.media-amazon.com/images/I/71bdnJnxyrL._AC_SL500_.jpg",
+ "weights": "https://m.media-amazon.com/images/I/71wvyWKSdaL._AC_SL500_.jpg",
+ "mirror": "https://m.media-amazon.com/images/I/81xWd+lPr+L._AC_SL500_.jpg",
+ "bag": "https://m.media-amazon.com/images/I/71ANKlPujQL._AC_SL500_.jpg",
+ "brazyn": "https://m.media-amazon.com/images/I/81gf+hYNO2L._AC_SL500_.jpg",
+ "hdroller": "https://m.media-amazon.com/images/I/61q0+4JUJCL._AC_SL500_.jpg",
+ "socks": "https://m.media-amazon.com/images/I/81qfQ0b9HgL._AC_SL500_.jpg",
+ "belt": "https://m.media-amazon.com/images/I/81snfQ7ekpL._AC_SL500_.jpg",
+ "collagen": "https://m.media-amazon.com/images/I/71QZNoHaxdL._AC_SL500_.jpg",
+ "protein": "https://m.media-amazon.com/images/I/51a-ccYJ4tL._AC_SL500_.jpg"
+};
+const KITS = {
+  starter: { name: 'Starter Home Practice Kit', short: 'Starter Kit', for: 'Best for brand-new students starting home practice.',
+    desc: 'The simple basics I hand every new student: a mat, blocks, and a stretch band to begin safe practice at home.',
+    list: 'https://www.amazon.com/hz/wishlist/ls/YSS2BEV4MC5I?&linkCode=ll2&tag=chad9483-20&linkId=10488539c40c0975e16f0cfe2af01cf9&language=en_US&ref_=as_li_ss_tl',
+    items: [
+    ['Yoga Mat','mat','https://amzn.to/4pKU3Yr','For a soft, non-slip surface to stretch on at home'],
+    ['Yoga Blocks','blocks','https://amzn.to/4fDJt0q','To support proper form or level up while stretching'],
+    ['Stretch Band / Yoga Strap','strap','https://amzn.to/4fDMspE','To safely deepen a stretch without forcing it'],
+    ['Bloch Dance Slippers','slippers','https://link.amazon/B09jSMcBw','Bloch, making dance shoes since 1932']] },
+  recovery: { name: 'Recovery & Comfort Kit', short: 'Recovery Kit', for: 'Best for sore muscles and recovery between classes.',
+    desc: 'What I recommend for easing tight muscles and sore knees before, during, and after practice, so your little dancer is ready to shine again.',
+    list: 'https://www.amazon.com/hz/wishlist/ls/YPO0DSHI7OE3?&linkCode=ll2&tag=chad9483-20&linkId=ae93553d33ed0643a921f501fdb392eb&language=en_US&ref_=as_li_ss_tl',
+    items: [
+    ['Leg Warmers','kneepads','https://amzn.to/4hjmzhF','To keep legs and knees warm before and between stretches'],
+    ['Lightweight Waist Support','waist','https://amzn.to/4bibg5r','A gentle lumbar warmer for comfort during backbend work'],
+    ['Foot Roller','footroller','https://amzn.to/3TYkHAU','To ease tired feet after practice'],
+    ['Chirp Wheel','chirp','https://amzn.to/4wn7IHs','Made to deliver pressure to the muscles along the spine'],
+    ['High Density Foam Roller','hdroller','https://amzn.to/4hfI0iR','High-density ridges for deep tissue relaxation']] },
+  upgrade: { name: 'Full Training Upgrade Kit', short: 'Upgrade Kit', for: 'Best for serious students upgrading their home setup.',
+    desc: 'A more complete home practice setup for students ready to train seriously between classes.',
+    list: 'https://www.amazon.com/hz/wishlist/ls/2COSIA16KGJHJ?&linkCode=ll2&tag=chad9483-20&linkId=b43f18c536cae841d7f56f7e4b3cc63f&language=en_US&ref_=as_li_ss_tl',
+    items: [
+    ['Pilates Ball','pilates','https://link.amazon/B0ad1eKsR','Better control for knee and ankle squeezes'],
+    ['Portable Dance Barre','barre','https://link.amazon/B05TiyN4t','For practicing at home without a studio'],
+    ['Foldable Freestanding Dance Barre','barre2','https://link.amazon/B0gQYaa4G','Folds away easily to save space'],
+    ['Ankle / Wrist Weights','weights','https://amzn.to/4wZ6K42','To add light resistance for strength-focused drills'],
+    ['Mirror','mirror','https://amzn.to/45s5XwK','Check your lines for better precision'],
+    ['Dance / Yoga Gear Bag','bag','https://amzn.to/4fDnEy6','To keep everything organized for class and practice'],
+    ['Brazyn Morph Foam Roller','brazyn','https://amzn.to/4pMfDLR','Collapsible travel foam roller'],
+    ['Cotton Compression Socks','socks','https://amzn.to/3Tvciou','Improve blood flow and give legs supportive compression'],
+    ['Infrared Knee Massager','knee','https://amzn.to/4fE79mV','4-in-1 cordless knee brace with red light and massage therapy'],
+    ['Infrared Waist Belt','belt','https://amzn.to/4yQvNbj','Cordless triple therapy for back pain relief']] },
+  nutrition: { name: 'Nutritional Support', short: 'Nutrition list', for: 'Best for building strength and healthy joints.',
+    desc: 'Nutritional support to keep energy steady and joints recovering.',
+    list: 'https://www.amazon.com/hz/wishlist/ls/5SGHG8ZMZING?&linkCode=ll2&tag=chad9483-20&linkId=59f3cc2d806526099b96e21f9a34a1d4&language=en_US&ref_=as_li_ss_tl',
+    items: [
+    ['Collagen Powder','collagen','https://amzn.to/44XFQxG','Supports joint tissue for healthy movement'],
+    ['Protein Powder','protein','https://amzn.to/4fQKmDg','Organic vegan protein, no artificial sweeteners, gluten-free']] }
+};
+const order = ['starter','recovery','upgrade','nutrition'];
+const total = order.reduce((n,k) => n + KITS[k].items.length, 0);
+const img = (key, alt, w, h, lazy) => IMG[key] ? `<img src="${IMG[key]}" alt="${alt}" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}>` : `<span class="noimg" role="img" aria-label="${alt}">ML</span>`;
+
+// ---- the sheet
+const groups = document.getElementById('groups');
+let idx = 0;
+for (const k of order) {
+  const kit = KITS[k];
+  const g = document.createElement('section');
+  g.className = 'group'; g.id = 'g-' + k;
+  g.setAttribute('aria-labelledby', 'gh-' + k);
+  g.innerHTML = `<h4 id="gh-${k}">${kit.name}</h4><span class="kit-count" id="kc-${k}"></span><p class="for">${kit.for} <a class="group-more" href="${kit.list}" target="_blank" rel="noopener sponsored">See the full ${kit.short} on Amazon</a></p><ul class="items"></ul>`;
+  const ul = g.querySelector('ul');
+  kit.items.forEach(([name, key, link, why]) => {
+    const id = 'it-' + key; idx++;
+    const li = document.createElement('li');
+    li.className = 'tile rise'; li.id = 'tile-' + id; li.dataset.kit = k; li.dataset.name = name;
+    li.innerHTML = `<a class="photo" href="${link}" target="_blank" rel="noopener sponsored" tabindex="-1" aria-hidden="true">${img(key, '', 320, 320, true)}</a><span class="badge" aria-hidden="true"></span><div class="body"><h5>${name}</h5><p class="why">${why}</p></div><div class="acts"><input type="checkbox" id="${id}"><label class="have" for="${id}">I have this</label><a href="${link}" target="_blank" rel="noopener sponsored" aria-label="View ${name} on Amazon">View on Amazon</a></div>`;
+    ul.appendChild(li);
+  });
+  groups.appendChild(g);
+}
+
+// ---- tally (remembered in this browser only)
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('ml-kit-have-v2') || '{}'); } catch (e) {}
+const boxes = [...groups.querySelectorAll('input[type=checkbox]')];
+boxes.forEach(b => { if (saved[b.id]) b.checked = true; });
+// tracker blocks: one per product, grouped by kit
+const blocksEl = document.getElementById('blocks');
+const shortName = { starter: 'Starter', recovery: 'Recovery', upgrade: 'Upgrade', nutrition: 'Nutrition' };
+blocksEl.innerHTML = order.map(k => `<a class="bk" href="#g-${k}" id="bk-${k}" aria-label="${KITS[k].name}"><span class="bk-row">${KITS[k].items.map(() => '<i></i>').join('')}</span><span class="bk-name" id="bkn-${k}">${shortName[k]}</span></a>`).join('');
+const cells = [...blocksEl.querySelectorAll('i')];
+let first = true, prevLeft = null;
+function tally(e) {
+  const left = boxes.filter(b => !b.checked).length;
+  const n = document.getElementById('dock-n');
+  n.textContent = left;
+  if (!first && left !== prevLeft && !reduce) { n.parentElement.classList.remove('bump'); void n.offsetWidth; n.parentElement.classList.add('bump'); }
+  prevLeft = left;
+  boxes.forEach((b, i) => {
+    const tile = b.closest('.tile');
+    tile.classList.toggle('owned', b.checked);
+    tile.querySelector('.have').textContent = b.checked ? 'Got it' : 'I have this';
+    const was = cells[i].classList.contains('on');
+    cells[i].classList.toggle('on', b.checked);
+    if (!first && b.checked && !was && !reduce) { cells[i].classList.remove('pop'); void cells[i].offsetWidth; cells[i].classList.add('pop'); }
+  });
+  let justDone = null;
+  const status = order.map(k => {
+    const bs = boxes.filter(b => b.closest('.tile').dataset.kit === k);
+    const have = bs.filter(b => b.checked).length;
+    const done = have === bs.length;
+    const bk = document.getElementById('bk-' + k);
+    if (done && !bk.classList.contains('done') && !first) justDone = k;
+    bk.classList.toggle('done', done);
+    document.getElementById('bkn-' + k).textContent = `${shortName[k]} ${have}/${bs.length}`;
+    document.getElementById('kc-' + k).textContent = done ? 'Complete' : `${have} of ${bs.length}`;
+    return { k, have, total: bs.length, done };
+  });
+  const next = boxes.find(b => !b.checked);
+  const nextBtn = document.getElementById('dock-next');
+  const msg = document.getElementById('dock-msg');
+  const st = status[0];
+  if (left === 0) {
+    msg.textContent = "Every kit is complete. Your dancer's home studio is ready.";
+    nextBtn.textContent = 'See you in class'; nextBtn.href = '#foot-h';
+  } else {
+    const name = next.closest('.tile').dataset.name;
+    const cur = status.find(x => !x.done);
+    if (justDone) msg.textContent = `${KITS[justDone].name} complete. Next up: ${KITS[cur.k].short}.`;
+    else if (!st.done && st.have === 0) msg.textContent = `Start with the ${st.total} basics in the Starter Kit.`;
+    else if (!st.done) msg.textContent = `${st.total - st.have} more for a complete Starter Kit.`;
+    else msg.textContent = `${status.filter(x => x.done).length} of 4 kits complete. ${cur.total - cur.have} to go in the ${KITS[cur.k].short}.`;
+    nextBtn.textContent = 'Next: ' + name; nextBtn.href = '#' + next.closest('.tile').id;
+  }
+  const s = {}; boxes.forEach(b => { if (b.checked) s[b.id] = 1; });
+  if (!first) { try { localStorage.setItem('ml-kit-have-v2', JSON.stringify(s)); } catch (err) {} }
+  first = false;
+}
+document.getElementById('dock-next').addEventListener('click', e => {
+  const t = document.querySelector(e.currentTarget.getAttribute('href'));
+  if (t && t.classList.contains('tile') && !reduce) { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }
+});
+// show the tracker once the visitor has scrolled past the first screen
+const dock = document.getElementById('dock');
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(es => es.forEach(en => dock.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0)), { threshold: 0 }).observe(document.querySelector('.hero'));
+} else dock.classList.add('show');
+groups.addEventListener('change', tally); tally();
+
+// ---- kit chooser
+const grid = document.getElementById('kit-grid');
+const tabs = [...document.querySelectorAll('.tabs button')];
+function pick(k, focus) {
+  const kit = KITS[k];
+  tabs.forEach(t => { const on = t.dataset.kit === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+  document.getElementById('kit-panel').setAttribute('aria-labelledby', 't-' + k);
+  document.getElementById('kit-title').textContent = kit.name;
+  document.getElementById('kit-for').textContent = kit.for;
+  document.getElementById('kit-desc').textContent = kit.desc;
+  document.getElementById('kit-amazon').href = kit.list;
+  document.getElementById('kit-items').textContent = `${kit.items.length} items: ${kit.items.map(x => x[0]).join(', ')}.`;
+  document.getElementById('kit-jump').href = '#g-' + k;
+  const [first, ...rest] = kit.items;
+  const shownRest = rest.length === 4 ? rest : rest.slice(0, 3);
+  const left = rest.length - shownRest.length;
+  const side = shownRest.map(([name, key]) => `<figure>${img(key, name, 360, 360)}</figure>`).join('')
+    + (rest.length === 4 ? '' : `<a class="more" href="#g-${k}">${left > 0 ? '+' + left + ' more' : 'See the list'}</a>`);
+  grid.innerHTML = `<figure class="feat">${img(first[1], first[0], 400, 400)}</figure><div class="side">${side}</div>`;
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => pick(t.dataset.kit));
+  t.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      pick(n.dataset.kit, true); e.preventDefault();
+    }
+  });
+});
+pick('starter');
+document.getElementById('stamp').src = IMG.slippers || '';
+
+// ---- copy email
+document.getElementById('copy-email').addEventListener('click', e => {
+  const t = document.getElementById('email').textContent;
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  const done = () => { e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy email address', 1800); };
+  try { navigator.clipboard.writeText(t).then(done, sel); } catch (err) { sel(); }
+});
+
+// ---- entrances: visible at rest; only things below the fold wait
+if (!reduce && 'IntersectionObserver' in window) {
+  const els = [...document.querySelectorAll('.rise')];
+  els.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) el.classList.add('wait'); });
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) {
+      const sibs = [...en.target.parentElement.querySelectorAll(':scope > .rise')].slice(0, 12);
+      en.target.style.transitionDelay = (Math.max(0, sibs.indexOf(en.target)) * 80) + 'ms';
+      en.target.classList.remove('wait'); io.unobserve(en.target);
+    }
+  }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
+}
+</script>
 
 </body>
 </html>
